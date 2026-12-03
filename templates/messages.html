@@ -1,0 +1,67 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h2>ပေးပို့ထားသော မက်ဆေ့ချ်များ</h2>
+
+<!-- Search Form -->
+<form method="GET" action="{{ url_for('messages') }}" style="margin-bottom: 16px;">
+    <input type="text" name="q" value="{{ search_q or '' }}"
+           placeholder="အမည်၊ topic သို့မဟုတ် မက်ဆေ့ချ် ရှာရန်..."
+           style="padding: 6px 10px; width: 280px;">
+    <button type="submit" style="padding: 6px 12px; cursor: pointer;">Search</button>
+    {% if search_q %}
+        <a href="{{ url_for('messages') }}" style="margin-left: 8px;">Reset</a>
+    {% endif %}
+</form>
+
+{% if error_msg %}
+    <p style="color: red; font-weight: bold;">{{ error_msg }}</p>
+{% endif %}
+
+{% if messages %}
+    {% for msg in messages %}
+        <div style="border: 1px solid #ccc; padding: 12px; margin-bottom: 12px; border-radius: 6px;">
+            <p>
+                <strong>အမည်:</strong> {{ msg.username }} |
+                <strong>အကြောင်းအရာ:</strong> {{ msg.topic }} |
+                <strong>Status:</strong> <span>{{ msg.status or 'Unread' }}</span>
+                {% if msg.created_at %}
+                    | <strong>အချိန်:</strong> {{ msg.created_at.strftime('%Y-%m-%d %H:%M') }}
+                {% endif %}
+            </p>
+            <p>{{ msg.message }}</p>
+
+            <div style="display: flex; gap: 8px; align-items: center; flex-wrap: wrap; margin-top: 8px;">
+                <!-- Status Update Form -->
+                <form action="{{ url_for('update_status', msg_id=msg._id) }}" method="POST" style="display: inline-flex; gap: 4px;">
+                    <select name="status" style="padding: 4px;">
+                        <option value="Unread" {% if (msg.status or 'Unread') == 'Unread' %}selected{% endif %}>Unread</option>
+                        <option value="Read" {% if msg.status == 'Read' %}selected{% endif %}>Read</option>
+                        <option value="Replied" {% if msg.status == 'Replied' %}selected{% endif %}>Replied</option>
+                    </select>
+                    <button type="submit" style="background-color: #2e7d32; color: white; border: none; padding: 5px 10px; border-radius: 4px; cursor: pointer;">
+                        Update Status
+                    </button>
+                </form>
+
+                <!-- Edit Link -->
+                <a href="{{ url_for('edit_message', msg_id=msg._id) }}"
+                   style="background-color: #1565c0; color: white; text-decoration: none; padding: 5px 10px; border-radius: 4px;">
+                    Edit
+                </a>
+
+                <!-- Delete Form -->
+                <form action="{{ url_for('delete_message', msg_id=msg._id) }}" method="POST" style="display: inline;">
+                    <button type="submit"
+                            onclick="return confirm('ဤမက်ဆေ့ချ်ကို အမှန်တကယ် ဖျက်လိုပါသလား?');"
+                            style="background-color: #c62828; color: white; border: none; padding: 5px 12px; border-radius: 4px; cursor: pointer;">
+                        Delete
+                    </button>
+                </form>
+            </div>
+        </div>
+    {% endfor %}
+{% else %}
+    <p>ကိုက်ညီသော မက်ဆေ့ချ်များ မတွေ့ရှိပါ။</p>
+{% endif %}
+{% endblock %}

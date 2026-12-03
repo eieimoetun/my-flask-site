@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h2>မက်ဆေ့ချ် ပြင်ဆင်ရန်</h2>
+
+<form method="POST">
+    <p>
+        <label><strong>အမည်:</strong></label><br>
+        <input type="text" value="{{ msg.username }}" disabled style="padding: 6px; width: 300px;">
+    </p>
+
+    <p>
+        <label for="topic"><strong>သင်တန်း / အကြောင်းအရာ:</strong></label><br>
+        <input type="text" id="topic" name="topic" value="{{ msg.topic }}" style="padding: 6px; width: 300px;">
+    </p>
+
+    <p>
+        <label for="message"><strong>မက်ဆေ့ချ်:</strong></label><br>
+        <textarea id="message" name="message" rows="4" cols="40" required style="padding: 6px;">{{ msg.message }}</textarea>
+    </p>
+
+    <button type="submit" style="background-color: #1565c0; color: white; border: none; padding: 6px 14px; border-radius: 4px; cursor: pointer;">
+        သိမ်းဆည်းမည် (Save)
+    </button>
+    <a href="{{ url_for('messages') }}" style="margin-left: 10px;">မလုပ်တော့ပါ (Cancel)</a>
+</form>
+{% endblock %}

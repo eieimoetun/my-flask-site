@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+
+{% block title %}Contact - Flask Web App{% endblock %}
+
+{% block content %}
+    <h1>ဆက်သွယ်ရန် (Contact Form)</h1>
+
+    {% if error_msg %}
+        <p style="color: #b91c1c; font-weight: bold;">{{ error_msg }}</p>
+    {% endif %}
+
+    <form method="POST" action="{{ url_for('contact') }}">
+        <p>
+            <label for="username">အမည်:</label><br>
+            <input type="text" id="username" name="username" value="{{ username or '' }}">
+        </p>
+
+        <p>
+            <label for="topic">သင်တန်း / အကြောင်းအရာ:</label><br>
+            <select id="topic" name="topic">
+                <option value="Python Basics" {% if topic == "Python Basics" %}selected{% endif %}>Python Basics</option>
+                <option value="Flask Web" {% if topic == "Flask Web" %}selected{% endif %}>Flask Web</option>
+                <option value="General Inquiry" {% if topic == "General Inquiry" %}selected{% endif %}>General Inquiry</option>
+            </select>
+        </p>
+
+        <p>
+            <label for="message">မက်ဆေ့ချ်:</label><br>
+            <textarea id="message" name="message" rows="4" cols="40">{{ message or '' }}</textarea>
+        </p>
+
+        <button type="submit">ပို့မည် (Submit)</button>
+    </form>
+	
+	{% if recent_messages %}
+        <hr>
+        <h3>သိမ်းဆည်းထားသော မက်ဆေ့ချ်များ (MongoDB)</h3>
+        <ul>
+            {% for item in recent_messages %}
+                <li>
+                    <strong>{{ item.username }}</strong> ({{ item.topic }}): {{ item.message }}
+                </li>
+            {% endfor %}
+        </ul>
+    {% endif %}
+	
+    {% if submitted_data %}
+        <hr>
+        <h3>ပေးပို့လိုက်သော အချက်အလက်များ</h3>
+        <p><strong>အမည်:</strong> {{ submitted_data.username }}</p>
+        <p><strong>အကြောင်းအရာ:</strong> {{ submitted_data.topic }}</p>
+        <p><strong>မက်ဆေ့ချ်:</strong> {{ submitted_data.message }}</p>
+    {% endif %}
+{% endblock %}

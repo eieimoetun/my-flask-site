@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+
+{% block title %}Home - Flask Web App{% endblock %}
+
+{% block content %}
+    <h1>မင်္ဂလာပါ, {{ user_name }}!</h1>
+    <p>Flask နဲ့ HTML Template ချိတ်ဆက်ထားတဲ့ Home Page ဖြစ်ပါတယ်။</p>
+
+    <h3>သင်တန်းများ</h3>
+    <ul>
+        {% for course in courses %}
+            <li>{{ course }}</li>
+        {% endfor %}
+    </ul>
+{% endblock %}
